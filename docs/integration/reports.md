@@ -1,4 +1,4 @@
-# Historical Reporting APIs
+# Integration Reporting APIs
 
 The following reports are commonly used for workforce management and give you detailed agent interaction records or aggregated statistics across queues and agents.
 
@@ -19,6 +19,16 @@ The integration reports are special reports for integration purposes to assist w
 * **Agent Segment Metadata Report** - Also known as the interaction metadata report, this detailed agent interaction report has a record for each segment of a call
 * **Queue Statistics Report** - A specific report that lists all the queues in a queue group and the agents within each queue.
 * **Agent Extended Statistics Report** - An extended agent and queue report with call counts and durations
+
+### Data availability and retention
+
+The integration reporting APIs read operational data from MySQL. Your account's **Operational Data Retention** setting determines how far back you can retrieve interaction metadata and other integration report data. The default is **120 days**. **Historical Reporting Data Retention** applies separately to Historical Analytics.
+
+Call recordings and transcripts follow your account's **audio retention** setting, which defaults to **90 days**.
+
+Contact RingCentral Technical Support to confirm your account's retention periods or request a change. RingCentral's SE team can configure both settings during or after account creation.
+
+Sync completed interactions incrementally on a regular schedule. If you need an archive, store the metadata and any associated recordings or transcripts you need while they are available. For older reporting data within your Historical Reporting Data Retention period, use Historical Analytics exports or schedule report delivery to Amazon S3 or SFTP.
 
 ### Agent Segment Metadata Report
 
