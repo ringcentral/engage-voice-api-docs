@@ -9,7 +9,7 @@ These tools allow developers to synchronize RingCX interaction data with third-p
 ### Key Use Cases
 
 * **WFM Synchronization:** Exporting agent activity and queue metrics to workforce management software for staffing optimization.
-* **Compliance Archiving:** Maintaining a metadata trail of all interactions, including links to recordings and transcripts.
+* **Compliance Archiving:** Regularly export completed interaction metadata and retrieve associated recordings and transcripts while they are available.
 * **Performance Analysis:** Reviewing aggregated queue and agent data to identify trends in talk time and wrap-up durations.
 
 ### Real-Time vs. Latency Expectations
@@ -22,6 +22,16 @@ Data availability is subject to a propagation delay while interactions are final
 !!! important "Rate Limiting & Stability"
     * **Limit:** Integration reporting and aggregate-statistics requests are throttled per RingCX sub-account. Stay within both limits: **3 requests per 60 seconds** and **9 requests per 15 minutes**.
     * **Strategy:** Treat these as low-frequency reporting exports, not high-frequency polling endpoints. Cache results, request completed time windows, and use exponential backoff on `429 Too Many Requests` responses.
+
+### Data Availability and Retention
+
+The integration reporting APIs read operational data from MySQL. Your account's **Operational Data Retention** setting determines how far back you can retrieve interaction metadata and other integration report data. The default is **120 days**. **Historical Reporting Data Retention** applies separately to Historical Analytics.
+
+Call recordings and transcripts follow your account's **audio retention** setting, which defaults to **90 days**.
+
+Contact RingCentral Technical Support to confirm your account's retention periods or request a change. RingCentral's SE team can configure both settings during or after account creation.
+
+Sync completed interactions incrementally on a regular schedule. For older reporting data within your Historical Reporting Data Retention period, use Historical Analytics exports or schedule report delivery to Amazon S3 or SFTP.
 
 ### Required Permissions & Scopes
 
@@ -57,7 +67,7 @@ Content-Type: application/json
 }
 ```
 
-Metadata availability follows the account's configured data retention period.
+For the lookback limit, see [Data Availability and Retention](#data-availability-and-retention).
 
 Set `segmentEndTime` to the beginning of the completed time window you want to query. The API searches forward by `timeInterval` seconds, up to 10800 seconds (3 hours).
 
